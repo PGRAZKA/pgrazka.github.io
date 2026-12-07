@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relaxing Garden: Block Puzzle</title>
+<meta name="description" content="Relaxing Garden: Block Puzzle (Cichy ogród): spokojna gra logiczna z klockami, zwierzętami i ogrodem do urządzenia.">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="Relaxing Garden: Block Puzzle">
+<meta property="og:image" content="https://pgrazka.github.io/img/hero.jpg">
+<style>
+:root{--bg:#F4F1E8;--card:#FFFDF7;--ink:#2F4A2F;--soft:#5E6F5A;--accent:#4E8B3A;--line:#E3DCCB}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E241D;--card:#262E25;--ink:#E7EEDD;--soft:#B3C0AA;--accent:#8CC46E;--line:#38432F}}
+:root[data-theme="dark"]{--bg:#1E241D;--card:#262E25;--ink:#E7EEDD;--soft:#B3C0AA;--accent:#8CC46E;--line:#38432F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:0 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand img{width:40px;height:40px;border-radius:10px}
+.lang{display:flex;gap:6px}
+.lang button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero{border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.hero img{display:block;width:100%;height:auto}
+.intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:24px 0 8px}
+.intro p{margin:0;max-width:600px;color:var(--soft);font-size:18px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:14px}
+h2{font-size:24px;margin:40px 0 12px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.features li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.features b{display:block}
+.features span{color:var(--soft);font-size:15px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.shots img{width:200px;height:auto;border-radius:16px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:var(--ink)}
+html[lang="pl"] [data-l="en"],html[lang="en"] [data-l="pl"]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><img src="img/icon.png" alt=""><span>Relaxing Garden</span></div>
+  <div class="lang"><button type="button" data-set="pl">PL</button><button type="button" data-set="en">EN</button></div>
+</header>
+
+<div class="hero"><img src="img/hero.jpg" alt="Relaxing Garden: Block Puzzle"></div>
+
+<div class="intro">
+  <p data-l="pl">Spokojna gra logiczna. Układasz klocki z łąką, wodą i lasem, zapełniasz plansze, poznajesz zwierzęta i urządzasz swój ogród. Bez pośpiechu i bez limitu czasu.</p>
+  <p data-l="en">A calm puzzle game. Place blocks of meadow, water and forest, fill the boards, meet animals and decorate your garden. No rush and no time limits.</p>
+  <a class="cta" href="https://play.google.com/store/apps/details?id=com.pggame.relaxinggarden"><span data-l="pl">Pobierz z Google Play</span><span data-l="en">Get it on Google Play</span></a>
+</div>
+
+<h2><span data-l="pl">W grze</span><span data-l="en">In the game</span></h2>
+<ul class="features">
+  <li><b data-l="pl">🧩 864 poziomy w wielu krainach</b><b data-l="en">🧩 864 levels across many lands</b><span data-l="pl">Od łąki i stawu po pustynię, góry i zimowe uroczysko.</span><span data-l="en">From meadows and ponds to deserts, mountains and a winter wood.</span></li>
+  <li><b data-l="pl">🐾 Kolekcja zwierząt</b><b data-l="en">🐾 Animal collection</b><span data-l="pl">Zwierzęta popularne, rzadkie, epickie i legendarne. Zaprzyjaźnij się z ulubionymi.</span><span data-l="en">Common, rare, epic and legendary animals. Befriend your favourites.</span></li>
+  <li><b data-l="pl">🏡 Domek i ogród</b><b data-l="en">🏡 Cottage and garden</b><span data-l="pl">Rozbudowuj domek, kupuj meble i urządzaj Polanę przyjaciół.</span><span data-l="en">Build your cottage, buy furniture and decorate the Friends' meadow.</span></li>
+  <li><b data-l="pl">🌅 Codzienne wyzwania</b><b data-l="en">🌅 Daily challenges</b><span data-l="pl">Ogród dnia, zagadka dnia i Liga sąsiedzka z innymi graczami.</span><span data-l="en">Daily garden, puzzle of the day and the Neighbourhood league with other players.</span></li>
+</ul>
+
+<h2><span data-l="pl">Zrzuty ekranu</span><span data-l="en">Screenshots</span></h2>
+<div class="shots" data-l="pl">
+  <img src="img/pl_01_plansza.jpg" alt="Plansza" loading="lazy"><img src="img/pl_02_mapa.jpg" alt="Mapa krain" loading="lazy"><img src="img/pl_03_kolekcja.jpg" alt="Kolekcja" loading="lazy"><img src="img/pl_04_domek.jpg" alt="Domek" loading="lazy"><img src="img/pl_05_pokoj.jpg" alt="Pokój" loading="lazy"><img src="img/pl_06_relacje.jpg" alt="Relacje ze zwierzętami" loading="lazy"><img src="img/pl_07_polana.jpg" alt="Polana przyjaciół" loading="lazy"><img src="img/pl_08_dzisiaj.jpg" alt="Dzisiaj" loading="lazy">
+</div>
+<div class="shots" data-l="en">
+  <img src="img/en_01_plansza.jpg" alt="Board" loading="lazy"><img src="img/en_02_mapa.jpg" alt="Map" loading="lazy"><img src="img/en_03_kolekcja.jpg" alt="Collection" loading="lazy"><img src="img/en_04_domek.jpg" alt="Cottage" loading="lazy"><img src="img/en_05_pokoj.jpg" alt="Room" loading="lazy"><img src="img/en_06_relacje.jpg" alt="Animal friendships" loading="lazy"><img src="img/en_07_polana.jpg" alt="Friends' meadow" loading="lazy"><img src="img/en_08_dzisiaj.jpg" alt="Today" loading="lazy">
+</div>
+
+<footer>
+  <span>© 2026 PG GAMES</span>
+  <a href="https://pgrazka.github.io/privacy-policy/"><span data-l="pl">Polityka prywatności</span><span data-l="en">Privacy policy</span></a>
+  <a href="mailto:pggame.contact@gmail.com">pggame.contact@gmail.com</a>
+</footer>
+</main>
+<script>
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("rg-lang"); } catch (e) {}
+  var lang = saved || ((navigator.language || "pl").toLowerCase().indexOf("pl") === 0 ? "pl" : "en");
+  function set(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.set === l ? "true" : "false"); });
+    try { localStorage.setItem("rg-lang", l); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set); }); });
+  set(lang);
+})();
+</script>
+</body>
+</html>
