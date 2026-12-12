@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Relaxing Garden: Block Puzzle</title>
-<meta name="description" content="Relaxing Garden: Block Puzzle (Cichy ogród): spokojna gra logiczna z klockami, zwierzętami i ogrodem do urządzenia.">
+<meta name="description" content="Relaxing Garden: Block Puzzle: a calm puzzle game with blocks, animals and a garden to decorate.">
 <link rel="icon" href="favicon.png">
 <meta property="og:title" content="Relaxing Garden: Block Puzzle">
 <meta property="og:image" content="https://pgrazka.github.io/img/hero.jpg">
@@ -18,14 +18,13 @@ main{max-width:980px;margin:0 auto;padding:0 16px 48px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700}
 .brand img{width:40px;height:40px;border-radius:10px}
-.lang{display:flex;gap:6px}
-.lang button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.lang select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;max-width:170px}
 .hero{border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.08)}
 .hero img{display:block;width:100%;height:auto}
 .intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:24px 0 8px}
 .intro p{margin:0;max-width:600px;color:var(--soft);font-size:18px}
 .cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:14px}
+.note{color:var(--soft);font-size:15px;margin:8px 0 0}
 h2{font-size:24px;margin:40px 0 12px}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;margin:0;list-style:none}
 .features li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
@@ -35,58 +34,85 @@ h2{font-size:24px;margin:40px 0 12px}
 .shots img{width:200px;height:auto;border-radius:16px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:var(--ink)}
-html[lang="pl"] [data-l="en"],html[lang="en"] [data-l="pl"]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <header>
   <div class="brand"><img src="img/icon.png" alt=""><span>Relaxing Garden</span></div>
-  <div class="lang"><button type="button" data-set="pl">PL</button><button type="button" data-set="en">EN</button></div>
+  <label class="lang">
+    <select id="langSel" aria-label="Language">
+      <option value="en">English</option><option value="pl">Polski</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="pt">Português (Brasil)</option><option value="id">Bahasa Indonesia</option><option value="uk">Українська</option>
+    </select>
+  </label>
 </header>
 
 <div class="hero"><img src="img/hero.jpg" alt="Relaxing Garden: Block Puzzle"></div>
 
 <div class="intro">
-  <p data-l="pl">Spokojna gra logiczna. Układasz klocki z łąką, wodą i lasem, zapełniasz plansze, poznajesz zwierzęta i urządzasz swój ogród. Bez pośpiechu i bez limitu czasu.</p>
-  <p data-l="en">A calm puzzle game. Place blocks of meadow, water and forest, fill the boards, meet animals and decorate your garden. No rush and no time limits.</p>
-  <a class="cta" href="https://play.google.com/store/apps/details?id=com.pggame.relaxinggarden"><span data-l="pl">Pobierz z Google Play</span><span data-l="en">Get it on Google Play</span></a>
+  <p data-k="intro">A calm puzzle game. Place blocks of meadow, water and forest, fill the boards, meet animals and decorate your garden. No rush and no time limits.</p>
+  <a class="cta" href="https://play.google.com/store/apps/details?id=com.pggame.relaxinggarden" data-k="cta">Get it on Google Play</a>
 </div>
+<p class="note" data-k="note" id="note" hidden></p>
 
-<h2><span data-l="pl">W grze</span><span data-l="en">In the game</span></h2>
+<h2 data-k="hGame">In the game</h2>
 <ul class="features">
-  <li><b data-l="pl">🧩 864 poziomy w wielu krainach</b><b data-l="en">🧩 864 levels across many lands</b><span data-l="pl">Od łąki i stawu po pustynię, góry i zimowe uroczysko.</span><span data-l="en">From meadows and ponds to deserts, mountains and a winter wood.</span></li>
-  <li><b data-l="pl">🐾 Kolekcja zwierząt</b><b data-l="en">🐾 Animal collection</b><span data-l="pl">Zwierzęta popularne, rzadkie, epickie i legendarne. Zaprzyjaźnij się z ulubionymi.</span><span data-l="en">Common, rare, epic and legendary animals. Befriend your favourites.</span></li>
-  <li><b data-l="pl">🏡 Domek i ogród</b><b data-l="en">🏡 Cottage and garden</b><span data-l="pl">Rozbudowuj domek, kupuj meble i urządzaj Polanę przyjaciół.</span><span data-l="en">Build your cottage, buy furniture and decorate the Friends' meadow.</span></li>
-  <li><b data-l="pl">🌅 Codzienne wyzwania</b><b data-l="en">🌅 Daily challenges</b><span data-l="pl">Ogród dnia, zagadka dnia i Liga sąsiedzka z innymi graczami.</span><span data-l="en">Daily garden, puzzle of the day and the Neighbourhood league with other players.</span></li>
+  <li><b data-k="f1">🧩 864 levels across many lands</b><span data-k="f1s">From meadows and ponds to deserts, mountains and a winter wood.</span></li>
+  <li><b data-k="f2">🐾 Animal collection</b><span data-k="f2s">Common, rare, epic and legendary animals. Befriend your favourites.</span></li>
+  <li><b data-k="f3">🏡 Cottage and garden</b><span data-k="f3s">Build your cottage, buy furniture and decorate the Friends' meadow.</span></li>
+  <li><b data-k="f4">🌅 Daily challenges</b><span data-k="f4s">Daily garden, puzzle of the day and the Neighbourhood league with other players.</span></li>
 </ul>
 
-<h2><span data-l="pl">Zrzuty ekranu</span><span data-l="en">Screenshots</span></h2>
-<div class="shots" data-l="pl">
-  <img src="img/pl_01_plansza.jpg" alt="Plansza" loading="lazy"><img src="img/pl_02_mapa.jpg" alt="Mapa krain" loading="lazy"><img src="img/pl_03_kolekcja.jpg" alt="Kolekcja" loading="lazy"><img src="img/pl_04_domek.jpg" alt="Domek" loading="lazy"><img src="img/pl_05_pokoj.jpg" alt="Pokój" loading="lazy"><img src="img/pl_06_relacje.jpg" alt="Relacje ze zwierzętami" loading="lazy"><img src="img/pl_07_polana.jpg" alt="Polana przyjaciół" loading="lazy"><img src="img/pl_08_dzisiaj.jpg" alt="Dzisiaj" loading="lazy">
-</div>
-<div class="shots" data-l="en">
-  <img src="img/en_01_plansza.jpg" alt="Board" loading="lazy"><img src="img/en_02_mapa.jpg" alt="Map" loading="lazy"><img src="img/en_03_kolekcja.jpg" alt="Collection" loading="lazy"><img src="img/en_04_domek.jpg" alt="Cottage" loading="lazy"><img src="img/en_05_pokoj.jpg" alt="Room" loading="lazy"><img src="img/en_06_relacje.jpg" alt="Animal friendships" loading="lazy"><img src="img/en_07_polana.jpg" alt="Friends' meadow" loading="lazy"><img src="img/en_08_dzisiaj.jpg" alt="Today" loading="lazy">
-</div>
+<h2 data-k="hShots">Screenshots</h2>
+<div class="shots" id="shots"></div>
 
 <footer>
   <span>© 2026 PG GAMES</span>
-  <a href="https://pgrazka.github.io/privacy-policy/"><span data-l="pl">Polityka prywatności</span><span data-l="en">Privacy policy</span></a>
+  <a id="privLink" href="https://pgrazka.github.io/privacy-policy/" data-k="privacy">Privacy policy</a>
+  <a href="https://www.facebook.com/RelaxingGardenBlockPuzzle/">Facebook</a>
+  <a href="https://www.tiktok.com/@relaxing_garden">TikTok</a>
   <a href="mailto:pggame.contact@gmail.com">pggame.contact@gmail.com</a>
 </footer>
 </main>
 <script>
 (function () {
+  var T = {
+    en: { intro: "A calm puzzle game. Place blocks of meadow, water and forest, fill the boards, meet animals and decorate your garden. No rush and no time limits.", cta: "Get it on Google Play", hGame: "In the game", f1: "🧩 864 levels across many lands", f1s: "From meadows and ponds to deserts, mountains and a winter wood.", f2: "🐾 Animal collection", f2s: "Common, rare, epic and legendary animals. Befriend your favourites.", f3: "🏡 Cottage and garden", f3s: "Build your cottage, buy furniture and decorate the Friends' meadow.", f4: "🌅 Daily challenges", f4s: "Daily garden, puzzle of the day and the Neighbourhood league with other players.", hShots: "Screenshots", privacy: "Privacy policy", note: "", alts: ["Board", "Map", "Collection", "Cottage", "Room", "Animal friendships", "Friends' meadow", "Today"] },
+    pl: { intro: "Spokojna gra logiczna. Układasz klocki z łąką, wodą i lasem, zapełniasz plansze, poznajesz zwierzęta i urządzasz swój ogród. Bez pośpiechu i bez limitu czasu.", cta: "Pobierz z Google Play", hGame: "W grze", f1: "🧩 864 poziomy w wielu krainach", f1s: "Od łąki i stawu po pustynię, góry i zimowe uroczysko.", f2: "🐾 Kolekcja zwierząt", f2s: "Zwierzęta popularne, rzadkie, epickie i legendarne. Zaprzyjaźnij się z ulubionymi.", f3: "🏡 Domek i ogród", f3s: "Rozbudowuj domek, kupuj meble i urządzaj Polanę przyjaciół.", f4: "🌅 Codzienne wyzwania", f4s: "Ogród dnia, zagadka dnia i Liga sąsiedzka z innymi graczami.", hShots: "Zrzuty ekranu", privacy: "Polityka prywatności", note: "", alts: ["Plansza", "Mapa krain", "Kolekcja", "Domek", "Pokój", "Relacje ze zwierzętami", "Polana przyjaciół", "Dzisiaj"] },
+    de: { intro: "Ein ruhiges Puzzlespiel. Lege Blöcke mit Wiese, Wasser und Wald, fülle die Spielfelder, lerne Tiere kennen und gestalte deinen Garten. Ohne Eile und ohne Zeitlimit.", cta: "Jetzt bei Google Play", hGame: "Im Spiel", f1: "🧩 864 Level in vielen Welten", f1s: "Von Wiesen und Teichen bis zu Wüste, Bergen und einem Winterwald.", f2: "🐾 Tiersammlung", f2s: "Häufige, seltene, epische und legendäre Tiere. Freunde dich mit deinen Lieblingen an.", f3: "🏡 Häuschen und Garten", f3s: "Baue dein Häuschen aus, kaufe Möbel und gestalte die Freundeslichtung.", f4: "🌅 Tägliche Herausforderungen", f4s: "Garten des Tages, Tagesrätsel und die Nachbarschaftsliga mit anderen Spielern.", hShots: "Screenshots", privacy: "Datenschutzerklärung", note: "", alts: ["Spielfeld", "Karte", "Sammlung", "Häuschen", "Zimmer", "Freundschaft mit Tieren", "Freundeslichtung", "Heute"] },
+    es: { intro: "Un juego de lógica tranquilo. Coloca bloques de prado, agua y bosque, llena los tableros, conoce animales y decora tu jardín. Sin prisas y sin límite de tiempo.", cta: "Descárgalo en Google Play", hGame: "En el juego", f1: "🧩 864 niveles en muchos mundos", f1s: "De prados y estanques a desiertos, montañas y un bosque invernal.", f2: "🐾 Colección de animales", f2s: "Animales comunes, raros, épicos y legendarios. Hazte amigo de tus favoritos.", f3: "🏡 Casita y jardín", f3s: "Amplía tu casita, compra muebles y decora el Claro de los amigos.", f4: "🌅 Retos diarios", f4s: "Jardín del día, enigma del día y la Liga del barrio con otros jugadores.", hShots: "Capturas de pantalla", privacy: "Política de privacidad", note: "", alts: ["Tablero", "Mapa", "Colección", "Casita", "Habitación", "Amistad con los animales", "Claro de los amigos", "Hoy"] },
+    fr: { intro: "Un jeu de réflexion tout en douceur. Place des blocs de prairie, d'eau et de forêt, remplis les plateaux, rencontre des animaux et décore ton jardin. Sans stress et sans limite de temps.", cta: "Disponible sur Google Play", hGame: "Dans le jeu", f1: "🧩 864 niveaux dans de nombreux mondes", f1s: "Des prairies et des étangs aux déserts, aux montagnes et à une forêt d'hiver.", f2: "🐾 Collection d'animaux", f2s: "Animaux communs, rares, épiques et légendaires. Lie-toi d'amitié avec tes préférés.", f3: "🏡 Maisonnette et jardin", f3s: "Agrandis ta maisonnette, achète des meubles et décore la Clairière des amis.", f4: "🌅 Défis quotidiens", f4s: "Jardin du jour, énigme du jour et la Ligue du quartier avec d'autres joueurs.", hShots: "Captures d'écran", privacy: "Politique de confidentialité", note: "", alts: ["Plateau", "Carte", "Collection", "Maisonnette", "Pièce", "Amitié avec les animaux", "Clairière des amis", "Aujourd'hui"] },
+    tr: { intro: "Sakin bir mantık oyunu. Çayır, su ve orman bloklarını yerleştir, tahtaları doldur, hayvanlarla tanış ve bahçeni döşe. Acele yok, süre sınırı yok.", cta: "Google Play'de", hGame: "Oyunda", f1: "🧩 Birçok dünyada 864 seviye", f1s: "Çayırlardan ve göletlerden çöllere, dağlara ve bir kış ormanına.", f2: "🐾 Hayvan koleksiyonu", f2s: "Yaygın, nadir, epik ve efsanevi hayvanlar. Favorilerinle arkadaş ol.", f3: "🏡 Ev ve bahçe", f3s: "Evini genişlet, mobilya satın al ve Dostluk Çayırı'nı süsle.", f4: "🌅 Günlük meydan okumalar", f4s: "Günün bahçesi, günün bulmacası ve diğer oyuncularla Mahalle Ligi.", hShots: "Ekran görüntüleri", privacy: "Gizlilik politikası", note: "", alts: ["Tahta", "Harita", "Koleksiyon", "Ev", "Oda", "Hayvan dostlukları", "Dostluk Çayırı", "Bugün"] },
+    it: { intro: "Un gioco di logica rilassante. Posiziona blocchi di prato, acqua e bosco, riempi i tabelloni, incontra animali e arreda il tuo giardino. Senza fretta e senza limiti di tempo.", cta: "Disponibile su Google Play", hGame: "Nel gioco", f1: "🧩 864 livelli in tanti mondi", f1s: "Da prati e stagni a deserti, montagne e un bosco d'inverno.", f2: "🐾 Collezione di animali", f2s: "Animali comuni, rari, epici e leggendari. Fai amicizia con i tuoi preferiti.", f3: "🏡 Casetta e giardino", f3s: "Amplia la tua casetta, compra mobili e arreda la Radura degli amici.", f4: "🌅 Sfide quotidiane", f4s: "Giardino del giorno, enigma del giorno e la Lega di quartiere con altri giocatori.", hShots: "Screenshot", privacy: "Informativa sulla privacy", note: "", alts: ["Tabellone", "Mappa", "Collezione", "Casetta", "Stanza", "Amicizia con gli animali", "Radura degli amici", "Oggi"] },
+    pt: { intro: "Um jogo de lógica tranquilo. Coloque blocos de campo, água e floresta, complete os tabuleiros, conheça animais e decore seu jardim. Sem pressa e sem limite de tempo.", cta: "Baixe no Google Play", hGame: "No jogo", f1: "🧩 864 fases em vários mundos", f1s: "De campos e lagos a desertos, montanhas e um bosque de inverno.", f2: "🐾 Coleção de animais", f2s: "Animais comuns, raros, épicos e lendários. Faça amizade com seus favoritos.", f3: "🏡 Casinha e jardim", f3s: "Amplie sua casinha, compre móveis e decore a Clareira dos amigos.", f4: "🌅 Desafios diários", f4s: "Jardim do dia, quebra-cabeça do dia e a Liga do Bairro com outros jogadores.", hShots: "Capturas de tela", privacy: "Política de privacidade", note: "", alts: ["Tabuleiro", "Mapa", "Coleção", "Casinha", "Quarto", "Amizade com os animais", "Clareira dos amigos", "Hoje"] },
+    id: { intro: "Game puzzle yang santai. Susun balok padang rumput, air, dan hutan, penuhi papan, temui hewan, dan hias kebunmu. Tanpa terburu-buru dan tanpa batas waktu.", cta: "Dapatkan di Google Play", hGame: "Di dalam game", f1: "🧩 864 level di banyak dunia", f1s: "Dari padang rumput dan kolam hingga gurun, pegunungan, dan hutan musim dingin.", f2: "🐾 Koleksi hewan", f2s: "Hewan biasa, langka, epik, dan legendaris. Bersahabatlah dengan favoritmu.", f3: "🏡 Rumah kecil dan kebun", f3s: "Kembangkan rumahmu, beli perabot, dan hias Padang Sahabat.", f4: "🌅 Tantangan harian", f4s: "Kebun harian, teka-teki harian, dan Liga Tetangga bersama pemain lain.", hShots: "Tangkapan layar", privacy: "Kebijakan privasi", note: "", alts: ["Papan", "Peta", "Koleksi", "Rumah kecil", "Ruangan", "Persahabatan dengan hewan", "Padang Sahabat", "Hari ini"] },
+    uk: { intro: "Спокійна логічна гра. Став блоки з лукою, водою та лісом, заповнюй поля, знайомся з тваринами й облаштовуй свій сад. Без поспіху й без обмеження часу.", cta: "Завантажити з Google Play", hGame: "У грі", f1: "🧩 864 рівні в багатьох краях", f1s: "Від луків і ставків до пустелі, гір і зимового урочища.", f2: "🐾 Колекція тварин", f2s: "Звичайні, рідкісні, епічні та легендарні тварини. Потоваришуй з улюбленцями.", f3: "🏡 Будиночок і сад", f3s: "Розбудовуй будиночок, купуй меблі й облаштовуй Галявину друзів.", f4: "🌅 Щоденні виклики", f4s: "Сад дня, головоломка дня і Сусідська ліга з іншими гравцями.", hShots: "Знімки екрана", privacy: "Політика конфіденційності", note: "", alts: ["Поле", "Мапа", "Колекція", "Будиночок", "Кімната", "Дружба з тваринами", "Галявина друзів", "Сьогодні"] }
+  };
+  var SHOT = { pl: "pl", en: "en", de: "de", es: "es", uk: "uk", pt: "pt", id: "id", it: "it", fr: "fr", tr: "tr" };
+  var PRIV = { pl: "#pl", en: "#en", de: "#de", es: "#es", uk: "#uk", pt: "#pt", id: "#id", it: "#it", fr: "#fr", tr: "#tr" };
+  var files = ["01_plansza", "02_mapa", "03_kolekcja", "04_domek", "05_pokoj", "06_relacje", "07_polana", "08_dzisiaj"];
+  function detect() {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) { var c = String(list[i]).toLowerCase().slice(0, 2); if (T[c]) return c; }
+    return "en";
+  }
   var saved = null;
   try { saved = localStorage.getItem("rg-lang"); } catch (e) {}
-  var lang = saved || ((navigator.language || "pl").toLowerCase().indexOf("pl") === 0 ? "pl" : "en");
   function set(l) {
-    document.documentElement.lang = l;
-    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.set === l ? "true" : "false"); });
+    if (!T[l]) l = "en";
+    var d = T[l];
+    document.documentElement.lang = l === "pt" ? "pt-BR" : l;
+    document.querySelectorAll("[data-k]").forEach(function (el) { var k = el.getAttribute("data-k"); if (d[k] !== undefined) el.textContent = d[k]; });
+    document.getElementById("note").hidden = !d.note;
+    var sl = SHOT[l] || "en", box = document.getElementById("shots");
+    box.textContent = "";
+    files.forEach(function (f, i) { var im = document.createElement("img"); im.src = "img/" + sl + "_" + f + ".jpg"; im.alt = d.alts[i]; im.loading = "lazy"; box.appendChild(im); });
+    document.getElementById("privLink").href = "https://pgrazka.github.io/privacy-policy/" + (PRIV[l] || "#en");
+    document.getElementById("langSel").value = l;
     try { localStorage.setItem("rg-lang", l); } catch (e) {}
   }
-  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set); }); });
-  set(lang);
+  document.getElementById("langSel").addEventListener("change", function (e) { set(e.target.value); });
+  set(saved && T[saved] ? saved : detect());
 })();
 </script>
 </body>
